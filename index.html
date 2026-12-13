@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tg" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10182b">
+<title>DARS B 3.0 PRO</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e33;--panel2:#1b2b46;--txt:#edf4ff;--muted:#a8b7cc;--line:#30415c;--blue:#4387f5;--green:#17a878;--gold:#f3b544;--red:#e65d69} [data-theme=light]{--bg:#f2f6fc;--panel:#fff;--panel2:#eaf0f8;--txt:#17243a;--muted:#53647c;--line:#d3deeb;--blue:#2368d9;--green:#087e58;--gold:#a96c00;--red:#c73745}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial}header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:12px max(14px,calc((100vw - 1100px)/2));display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{font-weight:900;font-size:19px}.tag{font-size:12px;background:var(--blue);padding:4px 8px;border-radius:20px;color:white}.wrap{max-width:1100px;margin:auto;padding:14px;display:grid;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:var(--panel2);color:var(--txt);min-height:42px}input{min-width:0}button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.good{background:var(--green);border-color:var(--green);color:white}button.warn{background:var(--gold);border-color:var(--gold);color:#211600}button.danger{background:var(--red);border-color:var(--red);color:white}.muted{color:var(--muted)}.hidden{display:none!important}.stat{background:var(--panel2);border-radius:12px;padding:12px;flex:1;min-width:100px}.stat b{display:block;font-size:23px}.topics{max-height:490px;overflow:auto;display:grid;gap:7px;margin-top:10px}.topic{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px}.topic.active{outline:2px solid var(--blue)}.lesson{padding:11px;background:var(--panel2);border-radius:11px;margin:8px 0}.option{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}.option.selected{outline:2px solid var(--blue)}.option.correct{background:var(--green);color:white}.option.wrong{background:var(--red);color:white}.small{font-size:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}.notice{padding:10px;border-radius:10px;background:var(--panel2);color:var(--muted)}.cert{border:4px double var(--gold);padding:28px;text-align:center;background:var(--panel2);border-radius:14px}.cert h2{color:var(--gold)}footer{text-align:center;color:var(--muted);padding:20px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{flex:1}@media(max-width:600px){header{position:static}.wrap{padding:10px}.panel{padding:12px}.row>*{max-width:100%}#loginName,#loginPass{flex:1 1 100%}}
+@media print{body *{visibility:hidden}#certificate,#certificate *{visibility:visible}#certificate{position:absolute;inset:0;background:white;color:black;width:100%}#certificate button{display:none}}
+</style></head>
+<body>
+<header><div><div class="brand">📘 DARS B 3.0 PRO</div><span class="tag">50 мавзӯъ · 1000 савол</span></div><div class="row"><select id="language" aria-label="Забон"><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option><option value="en">English</option></select><button id="themeBtn">☀️ / 🌙</button><button id="adminOpen" class="warn">Администратор</button></div></header>
+<main class="wrap">
+<section class="panel"><h2 id="welcome">Хуш омадед!</h2><p class="muted">Донишҷӯ бо логин (ё почта) ва пароле, ки администратор додааст, ворид мешавад.</p><div class="row"><input id="loginName" placeholder="Логин ё почта" autocomplete="username"><input id="loginPass" placeholder="Парол" type="password" autocomplete="current-password"><button class="primary" id="loginBtn">Ворид шудан</button><button id="logoutBtn" class="hidden">Баромадан</button></div><p id="loginMessage" class="muted"></p></section>
+<section class="grid"><div class="panel"><h3>Пешрафти омӯзиш</h3><div class="row"><div class="stat"><b id="points">0</b><span class="muted small">Хол</span></div><div class="stat"><b id="passed">0</b><span class="muted small">Тест</span></div><div class="stat"><b id="percent">0%</b><span class="muted small">Миёна</span></div></div></div><div class="panel"><h3>Қоидаи баҳогузорӣ</h3><p class="muted">Ҳар ҷавоби дуруст 10 хол. Барои гирифтани сертификат натиҷаи на кам аз 70% лозим аст.</p><p id="syncStatus" class="muted small">Ҳолати нигоҳдорӣ: Дар ҳоли омодашавӣ...</p></div></section>
+<section class="grid"><div class="panel"><h3>📚 50 мавзӯи омӯзишӣ</h3><input id="searchTopic" placeholder="Ҷустуҷӯи мавзӯъ..." style="width:100%"><div id="topicList" class="topics"></div></div><div class="panel"><h3 id="lessonTitle">Мавзӯъро интихоб кунед</h3><div id="lessonBody" class="muted">Аз рӯйхат мавзӯъро интихоб намоед.</div></div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h3>📝 Санҷиши дониш</h3><select id="quizMode"><option value="topic">Тести мавзӯи интихобшуда</option><option value="mixed">Имтиҳони омехта</option><option value="truefalse">Дуруст / нодуруст</option></select></div><div class="row"><label>Шумораи саволҳо <select id="questionCount"><option>5</option><option>10</option><option>20</option></select></label><button class="primary" id="startQuiz">Оғози тест</button></div><h3 id="questionText"></h3><div id="answers"></div><div class="row"><button class="good hidden" id="submitAnswer">Санҷидан</button><button class="primary hidden" id="nextQuestion">Саволи навбатӣ</button></div><p id="quizFeedback" class="muted"></p><div id="quizResult"></div></section>
+<section class="panel"><h3>🏆 Ҷадвали натиҷаҳо</h3><div class="tablewrap"><table><thead><tr><th>Донишҷӯ</th><th>Мавзӯъ</th><th>Хол</th><th>Фоиз</th><th>Баҳо</th></tr></thead><tbody id="resultsTable"></tbody></table></div><button id="certificateBtn" class="warn hidden">Сертификат</button></section>
+<section id="certificate" class="panel hidden"><div class="cert"><h2>СЕРТИФИКАТИ ХАТМ</h2><p>DARS B 3.0 PRO</p><p>Бо ин ҳуҷҷат тасдиқ карда мешавад, ки</p><h2 id="certName"></h2><p>санҷиши таълимиро бо натиҷаи</p><h2 id="certScore"></h2><p id="certDate"></p><p>Имзои администратор: __________________</p></div><button onclick="window.print()" class="good">Чоп / PDF</button></section>
+<section id="adminPanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h3>🔐 Панели администратор</h3><button id="adminClose">Пӯшидан</button></div><p class="notice">Ҳангоми фаъол будани Firebase Auth ва Firestore, ҳисобҳои нав дар Firebase Auth сабт мешаванд ва натиҷаҳо дар абр ҷамъ меоянд. Агар Firebase танзим нашуда бошад, маълумот муваққатан дар браузер мемонад.</p><div class="grid"><div><h4>Иваз кардани пароли администратор</h4><input id="oldAdminPassword" type="password" placeholder="Пароли ҳозира" style="width:100%;margin:5px 0"><input id="newAdminPassword" type="password" placeholder="Пароли нав (8+ рамз)" style="width:100%;margin:5px 0"><button id="changeAdminPassword" class="warn">Иваз кардани парол</button><p id="passwordMessage" class="muted"></p><h4>Сохтани ҳисоби донишҷӯ</h4><input id="newStudent" placeholder="Логин ё почта (масалан: ali)" style="width:100%;margin:5px 0"><input id="newPassword" type="password" placeholder="Парол (6+ рамз)" style="width:100%;margin:5px 0"><button id="createStudent" class="good">Сохтани ҳисоб</button><p id="adminMessage" class="muted"></p><div id="userList" class="muted"></div></div><div><h4>Идоракунии маълумот</h4><button id="exportResults">Боргирии натиҷаҳо (CSV)</button><button id="clearResults" class="danger">Тоза кардани натиҷаҳо</button><p class="small muted">Тоза кардан танҳо баъди тасдиқи шумо иҷро мешавад.</p></div></div></section>
+</main><footer>DARS B 3.0 PRO · Омӯзиш · Санҷиш · Пешрафт</footer>
+
+<script type="module">
+'use strict';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBEzYG0T8gc-_5Db8Fvg_E7jg825dWq4Y0",
+  authDomain: "dars-b-3-pro.firebaseapp.com",
+  projectId: "dars-b-3-pro",
+  storageBucket: "dars-b-3-pro.firebasestorage.app",
+  messagingSenderId: "1083014137839",
+  appId: "1:1083014137839:web:f9dce60097ace0231fd81a"
+};
+
+const isFirebaseConfigured = !Object.values(firebaseConfig).some(v => String(v).startsWith('YOUR_'));
+
+let auth = null, db = null;
+if (isFirebaseConfigured) {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+}
+
+const $ = id => document.getElementById(id);
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toEmail = loginOrEmail => loginOrEmail.includes('@') ? loginOrEmail.trim().toLowerCase() : `${loginOrEmail.trim().toLowerCase()}@darsb.local`;
+
+const topicNames = ["Компютер ва намудҳои он","Қисмҳои асосии компютер","Протсессор (CPU)","Хотираи фаврӣ (RAM)","Диски сахт (HDD ва SSD)","Монитор ва экран","Клавиатура ва муш","Принтер ва сканер","Системаи оператсионӣ","Windows — интерфейс ва кор","Файлҳо ва папкаҳо","Танзимоти система","Барномаҳои стандартӣ","Архиваторҳо (ZIP / RAR)","Антивирусҳо","Microsoft Word — асосҳо","Форматбандии матн дар Word","Ҷадвалҳо дар Word","Расм ва диаграмма дар Word","Чопи ҳуҷҷатҳо","Microsoft Excel — асосҳо","Формулаҳо дар Excel","Функсияҳои мантиқӣ","Диаграммаҳо дар Excel","Филтр ва ҷобаҷогузорӣ","Microsoft PowerPoint","Дизайни слайдҳо","Аниматсия ва гузаришҳо","Намоиши презентатсия","Системаҳои ҳисоб","Воҳидҳои ченаки иттилоот","Алгоритм ва намудҳои он","Блок-схемаҳо","Асосҳои барномасозӣ","HTML — сохтори сомона","CSS — дизайни сомона","JavaScript — интерактив","Google Chrome — браузер","Mozilla Firefox — браузер","Microsoft Edge — браузер","Telegram — паёмрасон","Email — почтаи электронӣ","Cloud Storage — нигоҳдории абрӣ","Google Drive — файлҳои онлайн","Database — махзани маълумот","Server — сервер ва намудҳо","Network — шабакаҳои компютерӣ","Router — роутер ва танзим","Cybersecurity — амнияти рақамӣ","Artificial Intelligence — зеҳни сунъӣ"];
+const facts = [
+["Компютер дастгоҳи электронӣ аст, ки маълумотро қабул, коркард, нигоҳдорӣ ва мебарорад.","Компютери рӯимизӣ, ноутбук, планшет ва сервер аз намудҳои компютер мебошанд.","Маълумотро бо дастгоҳҳои воридкунӣ мегирем ва бо дастгоҳҳои барориш мебинем."],
+["Қисмҳои асосӣ: motherboard, CPU, RAM, нигоҳдорӣ, блоки таъминоти барқ ва дастгоҳҳои ворид/барориш.","Motherboard қисмҳои компютерро ба ҳам мепайвандад.","CPU фармонҳоро иҷро мекунад, RAM маълумоти муваққатиро нигоҳ медорад."],
+["CPU воҳиди марказии коркарди фармонҳо ва ҳисобкунии компютер мебошад.","Суръати CPU ба меъморӣ, шумораи ядроҳо ва басомад вобаста аст.","CPU бо RAM ва дигар қисмҳо тавассути motherboard ҳамкорӣ мекунад."],
+["RAM хотираи фаврӣ ва муваққатӣ мебошад.","Ҳангоми хомӯш шудани компютер маълумоти RAM нигоҳ дошта намешавад.","Иқтидори RAM ба иҷрои ҳамзамони барномаҳо таъсир мерасонад."],
+["HDD маълумотро дар дискҳои магнитии чархзананда нигоҳ медорад.","SSD хотираи флешӣ дорад ва қисмҳои ҳаракаткунанда надорад.","SSD одатан нисбат ба HDD зудтар аст."],
+["Монитор дастгоҳи барориши иттилоот мебошад.","Қарори экран бо пикселҳо чен карда мешавад.","LCD ва OLED аз технологияҳои экран мебошанд."],
+["Клавиатура барои ворид кардани матн ва фармонҳо истифода мешавад.","Муш нишондиҳандаро идора мекунад.","Клавиатура ва муш дастгоҳҳои воридкунии маълумотанд."],
+["Принтер маълумоти рақамиро ба коғаз мебарорад.","Сканер ҳуҷҷат ё тасвирро ба шакли рақамӣ мегузаронад.","Принтери лазерӣ ва inkjet намудҳои маъмули принтер мебошанд."],
+["Системаи оператсионӣ захираҳои компютерро идора мекунад.","Windows, Linux, macOS ва Android системаҳои оператсионӣ мебошанд.","Системаи оператсионӣ байни корбар, барнома ва сахтафзор миёнарав аст."],
+["Windows системаи оператсионии Microsoft мебошад.","Desktop, Start menu, taskbar ва File Explorer қисмҳои интерфейси Windows мебошанд.","Танзимот ва навсозӣ барои идора ва ҳифзи система истифода мешаванд."],
+["Файл маҷмӯи маълумоти бо ном нигоҳдошташуда мебошад.","Папка барои гурӯҳбандӣ ва нигоҳдории файлҳо истифода мешавад.","Васеъшавии файл аксар вақт навъи онро нишон медиҳад, масалан .pdf ё .jpg."],
+["Танзимоти система барои идора кардани дастгоҳ, шабака, намоиш ва ҳисобҳо хизмат мекунад.","Навсозии система ислоҳи хато ва беҳбуди амниятро дар бар мегирад.","Пеш аз тағйири танзимоти муҳим нусхаи эҳтиётӣ гирифтан муфид аст."],
+["Барномаҳои стандартӣ вазифаҳои ҳаррӯзаро иҷро мекунанд.","Calculator барои ҳисоб, Notepad барои матни одӣ ва Paint барои расмкашии содда истифода мешаванд.","Барномаҳо дар системаи оператсионӣ иҷро мешаванд."],
+["Архиватор файлҳоро ба баста ҷамъ ё фишурда мекунад.","ZIP ва RAR форматҳои маъмули архив мебошанд.","Архив метавонад ҷойи нигоҳдориро кам кунад ва фиристодани чанд файлро осон созад."],
+["Антивирус барномаҳои зарароварро ошкор ва маҳдуд мекунад.","Навсозии пойгоҳи вирусҳо барои ошкоркунии таҳдидҳои нав муҳим аст.","Файлҳои ношиносро пеш аз кушодан санҷидан лозим аст."],
+["Microsoft Word барномаи коркарди матн мебошад.","Word барои навиштан, таҳрир ва формат кардани ҳуҷҷат истифода мешавад.","Форматҳои DOCX ва PDF барои ҳуҷҷатҳо маъмуланд."],
+["Форматбандӣ намуди матнро тағйир медиҳад.","Font, size, bold, italic, alignment ва spacing аз воситаҳои форматбандӣ мебошанд.","Сарлавҳаҳо сохтори ҳуҷҷатро равшан мекунанд."],
+["Ҷадвал маълумотро дар сатр ва сутун ҷой медиҳад.","Дар Word ҷадвалро аз менюи Insert ворид кардан мумкин аст.","Cell нуқтаи буриши сатр ва сутун мебошад."],
+["Word метавонад расм, шакл ва диаграммаро ба ҳуҷҷат ворид кунад.","Диаграмма маълумотро ба шакли визуалӣ нишон медиҳад.","Матни алтернативӣ дастрасии расмро беҳтар мекунад."],
+["Пеш аз чоп андозаи коғаз, ҳошия ва самти саҳифаро санҷед.","Print Preview намуди ҳуҷҷатро пеш аз чоп нишон медиҳад.","PDF барои нигоҳ доштани тарҳи ҳуҷҷат муфид аст."],
+["Excel барномаи ҷадвали электронӣ мебошад.","Маълумот дар ҳуҷайраҳо (cells) ҷойгир мешавад.","Китоби корӣ метавонад якчанд варақ дошта бошад."],
+["Формулаи Excel одатан бо аломати баробар (=) оғоз мешавад.","SUM ҷамъ, AVERAGE миёна ва MAX қимати калонтаринро меёбад.","Истиноди ҳуҷайра метавонад нисбӣ ё мутлақ бошад."],
+["Функсияҳои мантиқӣ натиҷаи шартро месанҷанд.","IF вобаста ба дуруст ё нодуруст будани шарт натиҷа медиҳад.","AND вақте TRUE медиҳад, ки ҳамаи шартҳо TRUE бошанд."],
+["Диаграмма маълумоти ҷадвалро ба шакли графикӣ нишон медиҳад.","Column, line, pie ва bar намудҳои диаграмма мебошанд.","Навъи диаграммаро мувофиқи хусусияти маълумот интихоб мекунанд."],
+["Sort маълумотро бо тартиби интихобшуда ҷобаҷо мекунад.","Filter танҳо сатрҳои мувофиқ ба шартро нишон медиҳад.","Ҳангоми ҷобаҷогузорӣ тамоми диапазони ҷадвалро интихоб кардан муҳим аст."],
+["PowerPoint барои сохтани презентатсия истифода мешавад.","Презентатсия аз слайдҳо иборат аст.","Матн, расм, диаграмма ва видео метавонанд ба слайд илова шаванд."],
+["Дизайни слайдҳо тартиб ва намуди презентатсияро муайян мекунад.","Theme маҷмӯи ранг, ҳуруф ва эффектҳои ҳамоҳанг мебошад.","Матни кӯтоҳ ва контрасти хуб хонданро осон мекунад."],
+["Animation ҳаракати объект дар дохили слайд аст.","Transition гузариш байни слайдҳоро идора мекунад.","Истифодаи аз ҳад зиёди эффектҳо диққатро парешон мекунад."],
+["Slide Show презентатсияро дар режими намоиш иҷро мекунад.","Presenter View метавонад қайдҳо ва слайди навбатиро ба баромадкунанда нишон диҳад.","Пеш аз баромад таҷҳизот ва файлро санҷед."],
+["Системаҳои ҳисоб ададҳоро бо асосҳои гуногун ифода мекунанд.","Дуӣ асоси 2 ва танҳо рақамҳои 0 ва 1 дорад.","Даҳӣ асоси 10 ва шонздаҳӣ асоси 16 дорад."],
+["Бит хурдтарин воҳиди иттилооти дуӣ мебошад.","Як байт 8 бит аст.","KB, MB, GB ва TB воҳидҳои ҳаҷми маълумот мебошанд."],
+["Алгоритм пайдарпаии қадамҳои муайян барои ҳалли масъала мебошад.","Алгоритм метавонад пайдарпай, шохадор ё такрорӣ бошад.","Қадамҳои алгоритм бояд равшан ва иҷрошаванда бошанд."],
+["Блок-схема алгоритмро бо рамзҳои графикӣ нишон медиҳад.","Ромб одатан шарт ё қарорро ифода мекунад.","Параллелограмм барои ворид ё баровардани маълумот истифода мешавад."],
+["Барномасозӣ навиштани дастур барои иҷрои компютер мебошад.","Тағйирёбанда барои нигоҳ доштани қимат истифода мешавад.","Python, JavaScript ва C++ забонҳои барномасозӣ мебошанд."],
+["HTML забони аломатгузории сохтори саҳифаи веб мебошад.","HTML бо тегҳо сохтори сарлавҳа, матн, расм ва пайвандро муайян мекунад.","HTML худ забони барномасозӣ нест; он забони аломатгузорӣ аст."],
+["CSS намуди зоҳирии саҳифаи вебро танзим мекунад.","CSS ранг, ҳуруф, фосила ва ҷойгиршавиро муайян мекунад.","CSS метавонад бо HTML тавассути файл ё style пайваст шавад."],
+["JavaScript ба саҳифаи веб рафтори интерактивӣ илова мекунад.","JavaScript метавонад рӯйдодҳои клик ва тағйири маълумотро идора кунад.","HTML сохтор, CSS намуди зоҳирӣ ва JavaScript рафторро таъмин мекунад."],
+["Google Chrome браузери веб мебошад.","Браузер барои кушодани сомонаҳо ва истифодаи веб хизмат мекунад.","Навсозии браузер амният ва мутобиқатро беҳтар мекунад."],
+["Mozilla Firefox браузери веб мебошад.","Firefox аз муҳаррики Gecko истифода мебарад.","Танзимоти махфият ва васеъшавиҳо дар браузер мавҷуданд."],
+["Microsoft Edge браузери веб мебошад.","Edge ба Chromium асос ёфтааст.","Браузер метавонад хатчӯбҳо, таърих ва паролҳоро идора кунад."],
+["Telegram паёмрасон барои паём ва мубодилаи файл мебошад.","Telegram гурӯҳҳо ва каналҳоро дастгирӣ мекунад.","Тасдиқи дуқадамӣ амнияти ҳисоби Telegram-ро беҳтар мекунад."],
+["Email почтаи электронӣ мебошад.","Суроғаи почта одатан қисми ном, аломати @ ва домен дорад.","Файлро ба паём ҳамчун замима фиристодан мумкин аст."],
+["Cloud Storage маълумотро дар серверҳои дурдаст нигоҳ медорад.","Файлҳо тавассути интернет аз дастгоҳҳои гуногун дастрас мешаванд.","Нусхаи эҳтиётӣ ва идоракунии иҷозатҳо муҳиманд."],
+["Google Drive хидмати нигоҳдории абрии файлҳо мебошад.","Drive мубодилаи файл ва ҳамкориро дастгирӣ мекунад.","Иҷозати Viewer, Commenter ва Editor сатҳи дастрасиро муайян мекунад."],
+["Database маҷмӯи маълумоти сохторёфта мебошад.","Ҷадвалҳо аз сатр ва сутун иборатанд.","SQL барои пурсиш ва идоракунии бисёр махзанҳои релятсионӣ истифода мешавад."],
+["Server компютер ё барномаест, ки ба мизоҷон хизмат мерасонад.","Web server саҳифаҳои вебро пешниҳод мекунад.","Сервер метавонад файл, базаи маълумот ё барномаро хизмат расонад."],
+["Network пайвасти ду ё зиёда дастгоҳ барои мубодилаи маълумот мебошад.","LAN шабакаи маҳаллӣ ва WAN шабакаи васеъ мебошад.","Протокол қоидаҳои мубодилаи маълумотро муайян мекунад."],
+["Router пакетҳои маълумотро байни шабакаҳо равона мекунад.","Роутер метавонад шабакаи Wi-Fi ва LAN ташкил кунад.","Пароли қавии Wi-Fi ва навсозии роутер амниятро беҳтар мекунанд."],
+["Cybersecurity ҳифзи система, шабака ва маълумот аз таҳдидҳои рақамӣ мебошад.","Пароли қавӣ ва тасдиқи дуомилӣ муҳофизатро беҳтар мекунанд.","Фишинг кӯшиши фиреб барои гирифтани маълумоти махфӣ мебошад."],
+["Artificial Intelligence системаҳоеро дар бар мегирад, ки вазифаҳои зеҳнмонандро иҷро мекунанд.","Machine Learning як бахши AI мебошад, ки аз маълумот меомӯзад.","Натиҷаи AI бояд санҷида шавад, зеро метавонад хато кунад."]
+];
+const lessons = topicNames.map((title,i)=>({id
